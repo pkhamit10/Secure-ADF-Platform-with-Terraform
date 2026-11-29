@@ -1,6 +1,6 @@
 # Secure Azure Data Factory Platform with Terraform
 
-Infrastructure as Code project for a secure data ingestion foundation on Azure using **Terraform**. The intended platform includes **Azure Data Factory (ADF)** with a **Managed Virtual Network**, **ADLS Gen2**, and **Azure Key Vault**. The state bootstrap, platform resource group, ADLS Gen2 storage, and Data Factory are implemented; Key Vault is not yet.
+Infrastructure as Code project for a secure data ingestion foundation on Azure using **Terraform**. The intended platform includes **Azure Data Factory (ADF)** with a **Managed Virtual Network**, **ADLS Gen2**, and **Azure Key Vault**. The state bootstrap, platform resource group, ADLS Gen2 storage, Key Vault, and Data Factory are implemented.
 
 ---
 
@@ -85,6 +85,7 @@ flowchart TD
 ├── bootstrap/          # Independent Terraform state storage and role assignments
 ├── modules/
 │   ├── storage/        # ADLS Gen2 storage account and containers
+│   ├── key-vault/         # RBAC-based Key Vault
 │   ├── managed-identity/  # User-assigned managed identity
 │   ├── managed-vnet/      # Managed VNet integration runtime
 │   └── data-factory/   # Data Factory, identity credential, and linked service

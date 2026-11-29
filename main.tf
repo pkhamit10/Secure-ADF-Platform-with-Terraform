@@ -29,6 +29,22 @@ resource "azurerm_role_assignment" "adf_storage_blob_contributor" {
   principal_id         = module.managed_identity.principal_id
 }
 
+module "key_vault" {
+  source = "./modules/key-vault"
+
+  name                = var.key_vault_name
+  resource_group_name = azurerm_resource_group.platform.name
+  location            = azurerm_resource_group.platform.location
+  tags                = var.tags
+}
+
+# The Data Factory identity reads secrets from Key Vault; it cannot change them.
+resource "azurerm_role_assignment" "adf_key_vault_secrets_user" {
+  scope                = module.key_vault.id
+  role_definition_name = "Key Vault Secrets User"
+  principal_id         = module.managed_identity.principal_id
+}
+
 module "data_factory" {
   source = "./modules/data-factory"
 
