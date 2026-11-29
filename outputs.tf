@@ -13,6 +13,11 @@ output "storage_account_name" {
   value       = module.storage.name
 }
 
+output "key_vault_name" {
+  description = "Name of the Key Vault."
+  value       = module.key_vault.name
+}
+
 output "data_factory_name" {
   description = "Name of the Azure Data Factory."
   value       = module.data_factory.name

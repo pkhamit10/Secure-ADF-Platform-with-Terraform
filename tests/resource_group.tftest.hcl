@@ -1,4 +1,10 @@
-mock_provider "azurerm" {}
+mock_provider "azurerm" {
+  mock_data "azurerm_client_config" {
+    defaults = {
+      tenant_id = "00000000-0000-0000-0000-000000000000"
+    }
+  }
+}
 
 run "platform_resource_group" {
   command = plan
@@ -8,6 +14,7 @@ run "platform_resource_group" {
     location             = "westeurope"
     storage_account_name = "sttestplatform"
     data_factory_name    = "adf-test-platform"
+    key_vault_name       = "kv-test-platform"
     tags                 = { environment = "test" }
   }
 

@@ -23,3 +23,8 @@ variable "data_factory_name" {
   description = "Globally unique name of the Azure Data Factory."
   type        = string
 }
+
+variable "key_vault_name" {
+  description = "Globally unique name of the Key Vault (3-24 characters)."
+  type        = string
+}
