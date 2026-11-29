@@ -4,9 +4,11 @@ run "platform_resource_group" {
   command = plan
 
   variables {
-    resource_group_name = "rg-test-platform"
-    location            = "westeurope"
-    tags                = { environment = "test" }
+    resource_group_name  = "rg-test-platform"
+    location             = "westeurope"
+    storage_account_name = "sttestplatform"
+    data_factory_name    = "adf-test-platform"
+    tags                 = { environment = "test" }
   }
 
   assert {

@@ -1,1 +1,24 @@
-# Storage module outputs.
+output "id" {
+  description = "Resource ID of the ADLS Gen2 storage account."
+  value       = azurerm_storage_account.this.id
+}
+
+output "name" {
+  description = "Name of the ADLS Gen2 storage account."
+  value       = azurerm_storage_account.this.name
+}
+
+output "primary_dfs_endpoint" {
+  description = "Primary Data Lake (DFS) endpoint, used by Data Factory linked services."
+  value       = azurerm_storage_account.this.primary_dfs_endpoint
+}
+
+output "primary_blob_endpoint" {
+  description = "Primary blob endpoint."
+  value       = azurerm_storage_account.this.primary_blob_endpoint
+}
+
+output "container_names" {
+  description = "Names of the created containers."
+  value       = [for c in azurerm_storage_container.this : c.name]
+}
