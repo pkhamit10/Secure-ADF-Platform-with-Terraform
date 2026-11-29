@@ -9,7 +9,17 @@ variable "location" {
 }
 
 variable "tags" {
-  description = "Tags applied to the ADF platform resource group."
+  description = "Tags applied to the ADF platform resources."
   type        = map(string)
   default     = {}
+}
+
+variable "storage_account_name" {
+  description = "Globally unique name of the ADLS Gen2 storage account (3-24 lowercase letters and numbers)."
+  type        = string
+}
+
+variable "data_factory_name" {
+  description = "Globally unique name of the Azure Data Factory."
+  type        = string
 }

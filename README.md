@@ -1,6 +1,6 @@
 # Secure Azure Data Factory Platform with Terraform
 
-Infrastructure as Code project for a secure data ingestion foundation on Azure using **Terraform**. The intended platform includes **Azure Data Factory (ADF)** with a **Managed Virtual Network**, **ADLS Gen2**, and **Azure Key Vault**. The state bootstrap and platform resource group are implemented; the other platform resources and modules are placeholders.
+Infrastructure as Code project for a secure data ingestion foundation on Azure using **Terraform**. The intended platform includes **Azure Data Factory (ADF)** with a **Managed Virtual Network**, **ADLS Gen2**, and **Azure Key Vault**. The state bootstrap, platform resource group, ADLS Gen2 storage, and Data Factory are implemented; Key Vault is not yet.
 
 ---
 
@@ -34,7 +34,7 @@ flowchart TD
     TF --> ADLS[ADLS Gen2]
     TF --> KV[Key Vault]
     TF --> ADF[Azure Data Factory]
-    ADF -- Managed Identity --> MI[System-assigned identity]
+    ADF -- Managed Identity --> MI[User-assigned identity]
     MI -- RBAC: Storage Blob Data Contributor --> ADLS
     MI -- RBAC: Key Vault Secrets User --> KV
     ADF --> VNET[Managed Virtual Network]
@@ -51,7 +51,7 @@ flowchart TD
 | **Resource Group** | Logical container for all resources |
 | **ADLS Gen2 Storage Account** | Data lake storage with Hierarchical Namespace enabled |
 | **Azure Key Vault** | Secret storage, RBAC authorization model |
-| **Azure Data Factory** | Orchestration and data movement, with a system-assigned managed identity |
+| **Azure Data Factory** | Orchestration and data movement, with a user-assigned managed identity |
 | **Managed Virtual Network + Integration Runtime** | Network isolation for ADF compute |
 | **Managed Private Endpoint** | Private connection from ADF to ADLS Gen2 (`dfs` sub-resource) |
 | **Role Assignments** | ADF identity gets least-privilege access to ADLS Gen2 and Key Vault |
@@ -84,8 +84,10 @@ flowchart TD
 .
 ├── bootstrap/          # Independent Terraform state storage and role assignments
 ├── modules/
-│   ├── storage/        # Placeholder storage module
-│   └── data-factory/   # Placeholder Data Factory module
+│   ├── storage/        # ADLS Gen2 storage account and containers
+│   ├── managed-identity/  # User-assigned managed identity
+│   ├── managed-vnet/      # Managed VNet integration runtime
+│   └── data-factory/   # Data Factory, identity credential, and linked service
 ├── main.tf             # Platform resource group
 ├── variables.tf        # Platform input variables
 ├── outputs.tf          # Platform resource group outputs
@@ -153,7 +155,9 @@ The root configuration uses the same Azure CLI identity. Other users or CI ident
 
 ### 5. Deploy the platform resource group
 
-Edit `terraform.tfvars` to set the platform resource group name, Azure region, and tags. These settings are separate from the bootstrap resource group. The deploying identity needs permission to create resource groups in the subscription; the bootstrap's resource-group-scoped Contributor assignment does not grant that permission.
+Edit `terraform.tfvars` to set the platform resource group name, Azure region, tags, and the globally unique storage account and Data Factory names. These settings are separate from the bootstrap resource group. The deploying identity needs permission to create resource groups in the subscription; the bootstrap's resource-group-scoped Contributor assignment does not grant that permission. It also needs permission to create role assignments, because the Data Factory identity is granted **Storage Blob Data Contributor** on the storage account.
+
+After the first apply, approve the Data Factory managed private endpoint on the storage account (Networking > Private endpoint connections) so Data Factory can reach ADLS Gen2 privately.
 
 ```bash
 terraform fmt -check -recursive
