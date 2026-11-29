@@ -23,20 +23,20 @@ resource "azurerm_data_factory_credential_user_managed_identity" "this" {
 
 # The ADLS Gen2 azurerm resource only supports a system-assigned identity, so the generic linked service
 # carries the user-assigned credential reference.
-resource "azurerm_data_factory_linked_custom_service" "adls" {
-  name            = "ls_adls_${var.storage_account_name}"
-  data_factory_id = azurerm_data_factory.this.id
-  type            = "AzureBlobFS"
+# resource "azurerm_data_factory_linked_custom_service" "adls" {
+#   name            = "ls_adls_${var.storage_account_name}"
+#   data_factory_id = azurerm_data_factory.this.id
+#   type            = "AzureBlobFS"
 
-  type_properties_json = jsonencode({
-    url = var.storage_dfs_endpoint
-    credential = {
-      referenceName = azurerm_data_factory_credential_user_managed_identity.this.name
-      type          = "CredentialReference"
-    }
-  })
+#   type_properties_json = jsonencode({
+#     url = var.storage_dfs_endpoint
+#     credential = {
+#       referenceName = azurerm_data_factory_credential_user_managed_identity.this.name
+#       type          = "CredentialReference"
+#     }
+#   })
 
-  integration_runtime {
-    name = var.integration_runtime_name
-  }
-}
+#   integration_runtime {
+#     name = var.integration_runtime_name
+#   }
+# }
